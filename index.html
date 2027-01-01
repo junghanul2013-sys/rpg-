@@ -1905,7 +1905,7 @@ const tpos=(r=12,d=4)=>{const[x,z]=aimAt(r,d);return[x,z]},fw=d=>[G.p.x+sin(G.p.
 /* 기존 판정에 연출과 마무리 일격을 더한다 */
 const UP=(k,ev,o={})=>{const a=ACT[k+'.r'];a.ev=[...a.ev,[.02,ulGo],...ev].map((e,i)=>[e[0],e[1],i]).sort((p,q)=>p[0]-q[0]||p[2]-q[2]).map(e=>[e[0],e[1]]);Object.assign(a,o)};
 /* ─ 언월도 ─ */
-KN.glaive='언월도';WPX.forEach((n,t)=>W0['glaive'+t].n=n+' 언월도');KD.glaive='초승달처럼 휜 큰 날로 넓고 멀리 쓸어버리는 공격';PNM.glaive=['초승달 날','코등이','자루'];
+KN.glaive='언월도';for(const k of WK)WPX.forEach((n,t)=>{const w=W0[k+t];if(/undefined/.test(w.n))w.n=n+' '+KN[k]});KD.glaive='초승달처럼 휜 큰 날로 넓고 멀리 쓸어버리는 공격';PNM.glaive=['초승달 날','코등이','자루'];
 SKN.glaive=[['청룡 질주','dash',8,'언월도를 휘두르며 달려들어 세 번 벤다. 돌진 중 무적'],['회월참','spin',11,'언월도를 돌리며 나아가 둘레를 다섯 번 벤다'],['청룡승천','star',42,'땅을 가르자 빛의 용이 솟아올라 둘레를 휩쓸고, 하늘에서 떨어져 내린다'],['만월 투척','wave',15,'언월도를 보름달처럼 돌려 던진다. 나갈 때와 돌아올 때 모두 벤다']];
 Object.assign(ACT,{
  'glaive.0':{d:.72,c:.5,sw:[[.17,.34,-1.9,.45,1.7,-.1]],ev:[[.25,arc(1.5,4.3,1.6,5)]],mv:[.08,.26,7]},'glaive.1':{d:.74,c:.52,sw:[[.17,.34,1.9,.3,-1.8,0]],ev:[[.25,arc(1.55,4.3,1.6,5)]],mv:[.08,.26,7]},
