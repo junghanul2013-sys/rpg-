@@ -2557,7 +2557,7 @@ const rdHold=(m,dt)=>{const H=G.hunt;if(!rdHunt()){if(m.st!='dead'){m.st='dead';
  if(m.ps==2&&m.st=='hunt'&&!m.stun&&G.t>m.nu){m.nu=G.t+34;ulCast(m,'a',tgt(m));return 0}
  return 0};
 /* 기믹: 0 봉인 말뚝, 1 반대 속성 제단, 2 여의주 조각 */
-const GMN=['봉인 말뚝 셋에 올라서라! 천룡이 쇠사슬에 묶인다','','흩어진 여의주 조각 셋을 모아라!'],gmAns=e=>[0,3,1,2][e],gmTx=g=>g.t==1?`${RDE[g.el].n}의 천룡이다! ${RDE[gmAns(g.el)].n} 제단에 올라서라`:GMN[g.t];
+const GMN=['봉인 말뚝 셋에 올라서라! 천룡이 쇠사슬에 묶인다','','흩어진 여의주 조각 셋을 모아라!'],gmAns=e=>[0,3,1,1][e],gmTx=g=>g.t==1?`${RDE[g.el].n}의 천룡이다! ${RDE[gmAns(g.el)].n} 제단에 올라서라`:GMN[g.t];
 const rdHit=j=>{const H=G.hunt,g=H?.gm,m=rdBoss();if(!rdHunt()||!g||g.on[j]||m.hp<=0)return;if(g.t==1){if(j+1==gmAns(g.el))rdWin(m);else{rdCast({o:3,ok:0,j});const[x,z]=g.p[j];hz(m,{s:0,x,z,r:8,d:.5,dmg:RG[-1].dmg*1.2,e:20});m.gt=16}return}rdCast({o:2,j});if(g.on.every(x=>x))rdWin(m)};
 const rdWin=m=>{rdCast({o:3,ok:1});const d=Math.round(m.max*.07);m.ul=0;m.hp=max(1,m.hp-d);stunM(m,7.5);m.y=0;m.gt=30};
 const rdMsg=m=>{const H=G.hunt,b=rdBoss();if(!rdHunt())return;if(m.o==1&&Array.isArray(m.p)&&m.p.length==3){const t=num(m.t,0,2)|0;H.gm={t,el:num(m.el,1,3,1)|0,p:m.p.map(q=>[num(q?.[0],-11200,0),num(q?.[1],-50,50)]),on:[0,0,0],h:[0,0,0],s:[0,0,0]};if(t==1)rdEl(H.gm.el);if(rdIn()){msg('기믹!');snd('up')}}
