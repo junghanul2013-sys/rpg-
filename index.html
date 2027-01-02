@@ -2035,7 +2035,7 @@ const joinHunt=()=>{const H=G.hunt,p=G.p;if(!huntOn()||H.ids.has(Net.id)||p.down
 const invOn=()=>huntOn()&&!G.hunt.ids.has(Net.id)&&G.hunt.t<90;
 const dinvOn=()=>G.dinv&&G.dinv.t>G.t&&Net.on&&Net.peers.has(G.dinv.id)&&!inA(G.p.x)&&!huntIn(),invGo=()=>{if(trInv())trAcc();else if(invOn())joinHunt();else if(dinvOn())goA(1);else return 0;return 1};
 const huntKey=()=>{if(!invGo()) openMenu('party')};
-const huntRow=(id,m)=>{const H=G.hunt;if(H&&!H.rows.some(r=>r.id==id)){H.rows.push({id,n:pname(id),d:num(m.d,0,1e10),s:num(m.s,0,1e5),rv:num(m.rv,0,99)|0});huntRes()}};
+const huntRow=(id,m)=>{const H=G.hunt;if(H&&!H.rows.some(r=>r.id==id)){H.rows.push({id,n:pname(id),d:num(m.d,0,1e12),s:num(m.s,0,1e5),rv:num(m.rv,0,99)|0});huntRes()}};
 function huntMsg(id,m,own){const H=G.hunt,q=Net.peers.get(id),hst=own||id.startsWith('host-')||q?.h;
  switch(m.k){
  case'ch':tkGet(id,m);return 1;
@@ -2332,7 +2332,7 @@ UP('flag',[[.3,()=>{const[x,z]=fw(1.8);gwAdd({m:'fall',x,z,s:4,tip:2,d:2,hit:.2,
 /* ═ 보스 강화 ═ */
 /* 갑옷이 아무리 좋아도 지역이 깊어지면 이만큼은 들어온다 (보스 기본 공격 한 대, 최대 체력 비율) */
 const FLR=[0,0,0,0,.05,.09,.12,.15,.17,.19,.2,.21,.22,.24,.25,.26,.27,.31,.32,.34,.35,.36,.37,.38,.39];
-const floorD=(d,st)=>st==-1?maxHp()*.36*armEase()*min(2,d/RG[-1].dmg):st>=0&&FLR[st]?maxHp()*FLR[st]*armEase()*min(2,d/(RG[st].dmg||1)):0,brkK=()=>1+.12*(G.p.brkN||0);
+const floorD=(d,st)=>st==-1?maxHp()*(RD.b>1?.45:.36)*armEase()*min(2,d/RG[-1].dmg):st>=0&&FLR[st]?maxHp()*FLR[st]*armEase()*min(2,d/(RG[st].dmg||1)):0,brkK=()=>1+.12*(G.p.brkN||0);
 RG.forEach((r,i)=>{r.hp=Math.round(r.hp*(i==0?1.15:i<4?1.6:i<8?1.7:1.75));r.dmg=Math.round(r.dmg*(i==0?.82:i<8?1.03:.98))});
 /* 필살기: a 는 구르기로 피할 수 있는 연속기, b 는 정해진 자리로 가야만 사는 즉사기 */
 const ULN=[['지맥 붕괴','천붕지열'],['독우 만개','역병의 바다'],['빙하 행진','영원한 겨울'],['연쇄 분화','화산의 심장'],['만뢰 난무','천벌 강림'],['모래 태풍진','추락하는 태양'],['심해 포화','대양의 심판'],['그림자 군무','개기월식'],['비취 난격','사냥의 밤'],['백 번의 주먹','산맥 뒤집기'],['굶주린 회오리','검은 물의 무덤'],['칼깃 폭풍','무지개 종말'],['뿌리의 행군','세계수의 낙하'],['폭군의 사냥','멸종의 날'],['강철 행진','성채 폭발'],['분노한 강','끝없는 홍수'],['하늘 가르기','하늘이 무너지는 날'],['태초의 숨결','세계 재창조'],['천 개의 벼락깃','폭풍의 눈'],['유성우의 춤','별들의 장례'],['고래의 노래','가라앉는 하늘'],['정오의 불꽃','꺼지는 태양'],['거신의 주먹','천공 붕괴'],['전탄 발사','자폭 절차'],['초침의 춤','마지막 1초']];
@@ -2988,7 +2988,7 @@ const jobClean=(r,n,o)=>{const ok=Object.fromEntries(Object.entries(o(n.jo)).fil
 /* ═════════ 4-18. 셋째 레이드 '바실리스크': 돌비늘, 석화의 시선, 석왕 무기 ═════════ */
 M.bs=['왕의 돌눈','relic','#c8ff6a'];
 const BSE=[{n:'바실리스크',c:'#a6ff3a',m:12},{n:'맹독',c:'#8dff3a',m:12,w:3},{n:'벼락',c:'#ffe84a',m:4,w:0},{n:'피',c:'#ff4a5a',m:13,w:6},{n:'석화',c:'#ff4a3a',m:13,w:18}],BSB={hl:9,r:7,H:9,small:0};
-RDD.push({b:2,key:'rk3',min:110,x:RDXA.slice(6),E:BSE,ult:'왕관의 독안개',kill:'만물의 석화',zone:'돌이 된 왕국',d:{...RG[-1],hp:500000000,dmg:5200,n:'돌이 된 왕국',boss:'바실리스크',rl:150,spd:10,weak:3,ph:[
+RDD.push({b:2,key:'rk3',min:110,x:RDXA.slice(6),E:BSE,ult:'왕관의 독안개',kill:'만물의 석화',zone:'돌이 된 왕국',d:{...RG[-1],hp:12000000000,dmg:7000,n:'돌이 된 왕국',boss:'바실리스크',rl:150,spd:12,weak:3,ph:[
  {n:'잠에서 깬 뱀의 왕',p:['ba_bite','ba_spit','ba_gaze','ba_coil','ba_tail','ba_dive']},
  {n:'독으로 빚은 왕관',p:['ba_breath','ba_pool','ba_gaze','ba_cross','ba_rain','ba_spiral','ba_clock']},
  {n:'세상을 돌로 만드는 눈',p:['ba_mad','ba_tri','ba_gaze2','ba_beam','ba_quake','ba_all','ba_star']}]}});
@@ -3042,7 +3042,7 @@ rdPick(0);
 
 /* ═════════ 5. 멀티플레이: 방장이 괴수를 계산하고, 각자 자기 캐릭터를 계산 ═════════ */
 const num=(v,a,b,d=0)=>typeof v=='number'&&isFinite(v)?clamp(v,a,b):d,str=(v,n)=>typeof v=='string'?v.slice(0,n):'';
-const VER=27;
+const VER=28;
 /* 중계 연결: 직접 연결이 막힌 인터넷에서 쓴다. 공개 MQTT 서버로 짧은 글자만 주고받는다 */
 const RELAY=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io/mqtt'],TOP='goesu-gongbang-3/';
 const relay=url=>new Promise((ok,no)=>{let ws,buf=new Uint8Array(0),ping,live=0;const E_=new TextEncoder(),D_=new TextDecoder(),S2=t=>{const b=E_.encode(t);return[b.length>>8,b.length&255,...b]},pk=(h,b)=>{const n=[];let l=b.length;do{let d=l%128;l=l>>7;n.push(l?d|128:d)}while(l);const o=new Uint8Array(1+n.length+b.length);o[0]=h;o.set(n,1);o.set(b,1+n.length);ws.send(o)};
@@ -3058,7 +3058,7 @@ const Net={on:false,host:true,id:'me',code:'',peers:new Map(),tx:null,ta:0,tm:0,
  recv(id,m){if(!m||typeof m!='object'||id==this.id)return;if(m.k=='bye')return this.drop(id);let q=this.peers.get(id);if(!q){if(this.peers.size>11)return;q={x:null,t:0,ph:0,run:0};this.peers.set(id,q)}
   if(huntMsg(id,m))return;switch(m.k){
   case'p':{q.jb=typeof m.jb=='string'&&Object.hasOwn(JB,m.jb)?m.jb:'';q.jr=num(m.jr,0,3)|0;q.pe=m.pe>=0&&m.pe<10?m.pe|0:null;const nw=q.x==null;const t_=performance.now(),dt_=(t_-(q.rt||0))/1000,ox=q.tx,oz=q.tz;q.tx=num(m.x,-14400,4200);q.ty=num(m.y,-50,120);q.tz=num(m.z,-450,450);q.tyaw=num(m.r,-1e3,1e3);q.vx=q.vz=0;if(!nw&&dt_>.02&&dt_<.4){q.vx=clamp((q.tx-ox)/dt_,-40,40);q.vz=clamp((q.tz-oz)/dt_,-40,40)}q.rt=t_;q.away=!!m.aw;q.du=!!m.du;if(nw){q.x=q.tx;q.y=q.ty;q.z=q.tz;q.yaw=q.tyaw}q.n=str(m.n,12)||'사냥꾼';q.w=W[m.w]?m.w:'taedo0';q.a=typeof m.a=='string'&&ARX.test(m.a)?m.a:0;q.hp=num(m.hp,0,1,1);q.trun=num(m.v,0,1);q.down=!!m.d;q.out=m.d==2;q.lv=num(m.lv,1,999,1);q.mt=MTD[m.mt]?m.mt:null;SN.add(q,m,t_);q.h=!!m.h;q.last=t_;if(nw){say(q.n+' 님이 들어왔어요');snd('up')}if(q.h&&this.host&&!this.star&&this.id>id&&!this.own){this.host=false}break}
-  case'm':if(this.host)break;this.heard=performance.now();q.h=true;if(Array.isArray(m.a))for(const r of m.a){const e=Array.isArray(r)&&MB[r[0]];if(!e)continue;const hp=num(r[4],0,1e11),was=e.st;{const t_=performance.now(),dt_=(t_-(e.rt||0))/1000,nx=num(r[1],-14400,4200),nz_=num(r[2],-450,450);e.vx=e.vz=0;if(dt_>.02&&dt_<.35&&hypot(nx-(e.lx??nx),nz_-(e.lz??nz_))<8){e.vx=(nx-e.lx)/dt_;e.vz=(nz_-e.lz)/dt_}e.lx=nx;e.lz=nz_;e.rt=t_;e.tx=nx;e.tz=nz_};e.tyaw=num(r[3],-1e3,1e3);e.max=num(r[5],1,1e11,1);e.hp=hp;const a=typeof r[6]=='string'&&(r[6] in BA||!r[6])?r[6]:'';if(a!=e.act||num(r[7],0,99)<e.at-.4){e.act=a;e.at=num(r[7],0,99)}e.stun=num(r[8],0,15);e.sg=num(r[9],0,100);const f=num(r[10],0,63)|0;e.brk=f&1;e.rage=f>>1&1;e.mad=f>>2&1;e.ps=min(f>>4,(e.b?phs(e).length:1)-1);e.mv=num(r[11],0,3);e.ty=num(r[12],0,20);e.lv=num(r[13],1,199,1)|0;if(hp<=0){if(was!='dead'){e.st='dead';e.dt=9}}else{if(was=='dead'){e.x=e.tx;e.z=e.tz;e.yaw=e.tyaw;e.dt=0}e.st=f&8?'hunt':'idle'}}break;
+  case'm':if(this.host)break;this.heard=performance.now();q.h=true;if(Array.isArray(m.a))for(const r of m.a){const e=Array.isArray(r)&&MB[r[0]];if(!e)continue;const hp=num(r[4],0,1e12),was=e.st;{const t_=performance.now(),dt_=(t_-(e.rt||0))/1000,nx=num(r[1],-14400,4200),nz_=num(r[2],-450,450);e.vx=e.vz=0;if(dt_>.02&&dt_<.35&&hypot(nx-(e.lx??nx),nz_-(e.lz??nz_))<8){e.vx=(nx-e.lx)/dt_;e.vz=(nz_-e.lz)/dt_}e.lx=nx;e.lz=nz_;e.rt=t_;e.tx=nx;e.tz=nz_};e.tyaw=num(r[3],-1e3,1e3);e.max=num(r[5],1,1e12,1);e.hp=hp;const a=typeof r[6]=='string'&&(r[6] in BA||!r[6])?r[6]:'';if(a!=e.act||num(r[7],0,99)<e.at-.4){e.act=a;e.at=num(r[7],0,99)}e.stun=num(r[8],0,15);e.sg=num(r[9],0,100);const f=num(r[10],0,63)|0;e.brk=f&1;e.rage=f>>1&1;e.mad=f>>2&1;e.ps=min(f>>4,(e.b?phs(e).length:1)-1);e.mv=num(r[11],0,3);e.ty=num(r[12],0,20);e.lv=num(r[13],1,199,1)|0;if(hp<=0){if(was!='dead'){e.st='dead';e.dt=9}}else{if(was=='dead'){e.x=e.tx;e.z=e.tz;e.yaw=e.tyaw;e.dt=0}e.st=f&8?'hunt':'idle'}}break;
   case'h':if(this.host&&Number.isInteger(m.i))applyHit({i:m.i,d:num(m.d,0,5e8),s:num(m.s,0,60),b:num(m.b,0,3,1)},id);else if(MB[m.i])MB[m.i].fl=.1;break;
   case'ph':if(m.to==this.id)duelHurt(id,m);break;case'pr':if(m.to==this.id&&G.duel&&q.x!=null){const d=num(m.d,0,30);dmgT(q.x,q.y+2,q.z,d?Math.max(1,Math.round(d)):'회피',d?d>8?'#ffd24a':'#ffffff':'#9fe8ff',d>8)}break;case'dx':dOut(id,str(m.by,80));break;
   case'di':if(q.x!=null&&G.on&&!inA(G.p.x)){G.dinv={id,t:G.t+40};snd('up')}break;
